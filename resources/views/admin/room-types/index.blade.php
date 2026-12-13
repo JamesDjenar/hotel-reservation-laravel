@@ -1,0 +1,6 @@
+@extends('layouts.app')
+@section('title','Tipe Kamar')
+@section('content')
+<div class="page-heading"><div><span class="eyebrow">ROOM CATEGORIES</span><h1>Tipe Kamar</h1><p>Kelola kategori kamar beserta harga dasar dan kapasitas.</p></div></div>
+<div class="two-col"><form class="panel" method="POST" action="{{ route('admin.room-types.store') }}">@csrf<h2>Tambah Tipe</h2><label>Nama</label><input name="name" required><label>Deskripsi</label><textarea name="description" rows="3"></textarea><label>Harga Dasar</label><input type="number" min="1" name="base_price" required><label>Kapasitas</label><input type="number" min="1" max="20" name="capacity" value="2" required><button class="btn btn-primary mt-16">Tambah Tipe</button></form><div class="panel"><h2>Daftar Tipe</h2>@foreach($roomTypes as $type)<div class="category-row"><div><strong>{{ $type->name }}</strong><p class="muted">{{ $type->rooms_count }} kamar · Kapasitas {{ $type->capacity }} · Rp{{ number_format($type->base_price,0,',','.') }}</p><small>{{ $type->description }}</small></div><form method="POST" action="{{ route('admin.room-types.destroy',$type) }}" onsubmit="return confirm('Hapus tipe ini?')">@csrf @method('DELETE')<button class="btn btn-danger btn-small">Hapus</button></form></div>@endforeach</div></div>
+@endsection

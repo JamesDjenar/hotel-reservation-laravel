@@ -1,0 +1,5 @@
+@extends('layouts.app')
+@section('title','Daftar')
+@section('content')
+<div class="auth-wrap"><div class="auth-intro"><span class="eyebrow">CREATE ACCOUNT</span><h1>Mulai reservasi dengan mudah.</h1><p>Registrasi publik otomatis membuat akun dengan role Pembeli. Akun Admin dan Staff disediakan melalui seeder.</p></div><form class="panel auth-card" method="POST" action="{{ route('register') }}">@csrf<h2>Daftar Pembeli</h2><label>Nama lengkap</label><input name="name" value="{{ old('name') }}" required maxlength="255"><label>Email</label><input type="email" name="email" value="{{ old('email') }}" required><label>Nomor telepon</label><input name="phone" value="{{ old('phone') }}" maxlength="25"><label>Password</label><input type="password" name="password" required><label>Konfirmasi password</label><input type="password" name="password_confirmation" required><button class="btn btn-primary btn-block mt-16">Buat Akun</button><p class="auth-switch">Sudah punya akun? <a href="{{ route('login') }}">Masuk</a></p></form></div>
+@endsection

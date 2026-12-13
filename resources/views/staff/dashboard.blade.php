@@ -1,0 +1,7 @@
+@extends('layouts.app')
+@section('title','Dashboard Staff')
+@section('content')
+<div class="page-heading"><div><span class="eyebrow">STAFF WORKSPACE</span><h1>Dashboard Staff</h1><p>Verifikasi transaksi dan kelola status tamu.</p></div><a class="btn btn-primary" href="{{ route('staff.payments.index') }}">Buka Verifikasi</a></div>
+<div class="stats-grid stats-three"><div class="stat-card"><span>Menunggu Verifikasi</span><strong>{{ $stats['awaiting'] }}</strong></div><div class="stat-card"><span>Reservasi Dikonfirmasi</span><strong>{{ $stats['confirmed'] }}</strong></div><div class="stat-card"><span>Tamu Check-in</span><strong>{{ $stats['checked_in'] }}</strong></div></div>
+<div class="panel"><div class="panel-heading"><h2>Pembayaran Menunggu Verifikasi</h2><a class="text-link" href="{{ route('staff.payments.index') }}">Semua pembayaran →</a></div><div class="table-wrap"><table><thead><tr><th>Referensi</th><th>Pembeli</th><th>Kamar</th><th>Jumlah</th><th>Aksi</th></tr></thead><tbody>@forelse($pendingPayments as $payment)<tr><td>{{ $payment->payment_reference }}</td><td>{{ $payment->booking->user->name }}</td><td>{{ $payment->booking->room->room_number }}</td><td>Rp{{ number_format($payment->amount,0,',','.') }}</td><td><a class="text-link" href="{{ route('staff.payments.index') }}">Periksa</a></td></tr>@empty<tr><td colspan="5" class="empty-cell">Tidak ada pembayaran menunggu verifikasi.</td></tr>@endforelse</tbody></table></div></div>
+@endsection

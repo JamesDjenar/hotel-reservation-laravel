@@ -1,0 +1,7 @@
+@extends('layouts.app')
+@section('title','Dashboard Pembeli')
+@section('content')
+<div class="page-heading"><div><span class="eyebrow">CUSTOMER AREA</span><h1>Halo, {{ auth()->user()->name }}.</h1><p>Kelola reservasi dan pembayaran kamar Anda.</p></div><a class="btn btn-primary" href="{{ route('home') }}#rooms">Cari Kamar</a></div>
+<div class="stats-grid stats-two"><div class="stat-card"><span>Total Reservasi</span><strong>{{ $counts['total'] }}</strong></div><div class="stat-card"><span>Reservasi Aktif</span><strong>{{ $counts['active'] }}</strong></div></div>
+<div class="panel"><div class="panel-heading"><h2>Reservasi Terbaru</h2><a class="text-link" href="{{ route('buyer.bookings.index') }}">Semua reservasi →</a></div><div class="table-wrap"><table><thead><tr><th>Kode</th><th>Kamar</th><th>Menginap</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody>@forelse($bookings as $booking)<tr><td>{{ $booking->booking_code }}</td><td>{{ $booking->room->room_number }} · {{ $booking->room->roomType->name }}</td><td>{{ $booking->check_in->format('d/m/Y') }} - {{ $booking->check_out->format('d/m/Y') }}</td><td>Rp{{ number_format($booking->total_price,0,',','.') }}</td><td>@include('partials.status',['status'=>$booking->status])</td><td><a class="text-link" href="{{ route('buyer.bookings.show',$booking) }}">Detail</a></td></tr>@empty<tr><td colspan="6" class="empty-cell">Belum ada reservasi. <a href="{{ route('home') }}">Cari kamar sekarang.</a></td></tr>@endforelse</tbody></table></div></div>
+@endsection

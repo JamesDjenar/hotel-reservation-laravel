@@ -1,0 +1,6 @@
+@extends('layouts.app')
+@section('title','Detail Kamar '.$room->room_number)
+@section('content')
+<div class="page-heading"><div><span class="eyebrow">DETAIL KAMAR</span><h1>Kamar {{ $room->room_number }}</h1><p>{{ $room->roomType->name }} · Lantai {{ $room->floor }}</p></div><a href="{{ route('home') }}" class="btn btn-ghost">← Kembali</a></div>
+<div class="detail-grid"><img class="detail-image" src="{{ $room->image_url }}" alt="Kamar {{ $room->room_number }}"><div class="panel detail-panel"><h2>{{ $room->roomType->name }}</h2><p>{{ $room->description }}</p><div class="price-large">Rp{{ number_format($room->price_per_night,0,',','.') }} <small>/ malam</small></div><p>Kapasitas maksimal: <strong>{{ $room->capacity }} orang</strong></p><h3>Fasilitas</h3><div class="amenity-list">@forelse($room->amenities as $amenity)<span>{{ $amenity->name }}</span>@empty<span>Belum ada data fasilitas</span>@endforelse</div>@auth @if(auth()->user()->isBuyer())<a class="btn btn-primary btn-block mt-24" href="{{ route('buyer.bookings.create',$room) }}">Pesan Kamar Ini</a>@else<p class="muted mt-24">Akun staff/admin tidak dapat membuat pesanan pembeli.</p>@endif @else<a class="btn btn-primary btn-block mt-24" href="{{ route('login') }}">Masuk untuk Memesan</a>@endauth</div></div>
+@endsection
